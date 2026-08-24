@@ -45,7 +45,7 @@ type ZeroBackOff struct{}
 
 func (b *ZeroBackOff) Reset() {}
 
-func (b *ZeroBackOff) NextBackOff() time.Duration { return 0 }
+func (b *ZeroBackOff) NextBackOff() time.Duration { return 1 }
 
 // StopBackOff is a fixed backoff policy that always returns backoff.Stop for
 // NextBackOff(), meaning that the operation should never be retried.
