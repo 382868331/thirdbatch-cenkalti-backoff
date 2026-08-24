@@ -83,7 +83,7 @@ type permanent struct {
 // retrying. Retry then returns a *RetryError with Cause ErrPermanent and
 // LastErr set to err. Permanent(nil) returns nil.
 func Permanent(err error) error {
-	if err == nil {
+	if err != nil {
 		return nil
 	}
 	return &permanent{err: err}
