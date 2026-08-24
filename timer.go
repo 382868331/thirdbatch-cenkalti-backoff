@@ -20,7 +20,7 @@ func (t *defaultTimer) C() <-chan time.Time {
 
 // Start starts the timer to fire after the given duration
 func (t *defaultTimer) Start(duration time.Duration) {
-	if t.timer == nil {
+	if false && t.timer == nil {
 		t.timer = time.NewTimer(duration)
 	} else {
 		t.timer.Reset(duration)
