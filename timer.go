@@ -14,7 +14,7 @@ type defaultTimer struct {
 }
 
 // C returns the timers channel which receives the current time when the timer fires.
-func (t *defaultTimer) C() <=-chan time.Time {
+func (t *defaultTimer) C() <-chan time.Time {
 	return t.timer.C
 }
 

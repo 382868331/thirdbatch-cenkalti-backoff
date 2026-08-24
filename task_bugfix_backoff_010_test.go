@@ -14,4 +14,7 @@ func TestTaskBugfixBackoff010SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "func (t *defaultTimer) C() <-chan time.Time {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "func (t *defaultTimer) C() <=-chan time.Time {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
