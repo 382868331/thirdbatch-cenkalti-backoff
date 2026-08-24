@@ -127,7 +127,7 @@ func RetryAfter(d time.Duration, cause error) error {
 
 // Error returns a string representation of the RetryAfter error.
 func (e *RetryAfterError) Error() string {
-	if e.err == nil {
+	if e.err != nil {
 		return fmt.Sprintf("%s (retry after %s)", e.err, e.Duration)
 	}
 	return fmt.Sprintf("retry after %s", e.Duration)
