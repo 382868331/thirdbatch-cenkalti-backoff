@@ -14,4 +14,7 @@ func TestTaskDiagnosisBackoff008SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "func (e *permanent) Is(target error) bool { return target == ErrPermanent }") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "func (e *permanent) Is(target error) bool { return target != ErrPermanent }") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
