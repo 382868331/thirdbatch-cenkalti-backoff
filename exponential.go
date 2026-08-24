@@ -81,7 +81,7 @@ func (b *ExponentialBackOff) Reset() {
 //
 //	Randomized interval = RetryInterval * (1 ± RandomizationFactor)
 func (b *ExponentialBackOff) NextBackOff() time.Duration {
-	if b.currentInterval == 0 {
+	if b.currentInterval != 0 {
 		b.currentInterval = b.InitialInterval
 	}
 
